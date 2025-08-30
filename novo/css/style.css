@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap');
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffd6e0, #ffe6f0, #fff0f5);
+    background-size: 300% 300%;
+    animation: gradientMove 8s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animação do fundo */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Corações animados subindo */
+.heart {
+    position: absolute;
+    color: rgba(215, 38, 96, 0.25);
+    font-size: 2.5rem;
+    animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+    30% { opacity: 1; }
+    100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Caixa principal */
+.container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 24px;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    z-index: 1;
+    position: relative;
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: #d72660;
+    font-size: 2.4em;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+h1::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { left: -50%; }
+    100% { left: 120%; }
+}
+
+.mensagem {
+    font-size: 1.2em;
+    color: #333;
+    line-height: 1.6;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.mensagem:hover {
+    transform: scale(1.02);
+    color: #d72660;
+}
+
+hr {
+    margin: 24px 0;
+    border: none;
+    border-top: 2px dashed #d72660;
+}
+
+.frases {
+    font-size: 1.1em;
+    color: #d72660;
+    font-style: italic;
+    transition: letter-spacing 0.3s ease;
+}
+
+.frases:hover {
+    letter-spacing: 1.5px;
+}
+
+.imagem {
+    width: 100%;
+    border-radius: 16px;
+    margin-top: 20px;
+    box-shadow: 0 6px 15px rgba(215, 38, 96, 0.25);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.imagem:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(215, 38, 96, 0.4);
+}
+
+/* Telas médias */
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start;
+        padding-top: 60px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    .mensagem {
+        font-size: 1em;
+    }
+    .frases {
+        font-size: 0.95em;
+    }
+    .imagem {
+        border-radius: 12px;
+    }
+}
+
+/* Telas pequenas */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.6em;
+    }
+    .mensagem {
+        font-size: 0.95em;
+    }
+    .frases {
+        font-size: 0.9em;
+    }
+}
